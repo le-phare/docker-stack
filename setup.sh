@@ -20,7 +20,7 @@ sudo mkdir -p $CERTIFICATES_STORAGE_DIRECTORY
 sudo docker compose cp proxy:/data/caddy/pki/authorities/local/root.crt /usr/local/share/ca-certificates/ 2>/dev/null
 
 if [ "$(uname -s)" != "Darwin" ]; then
-  docker compose exec proxy wget -qO- --post-data='"0.0.0.0:2019"' --header='Content-Type:application/json' 'http://127.0.0.1:2019/config/admin/listen'
+  docker compose exec proxy wget -qO- --post-data='{"listen":"0.0.0.0:2019","origins":["localhost:2019","127.0.0.1:2019"]}' --header='Content-Type:application/json' 'http://127.0.0.1:2019/config/admin'
 
   sudo docker compose cp proxy:/usr/bin/caddy /tmp/caddy 2>/dev/null
 
