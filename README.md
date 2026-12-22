@@ -66,7 +66,9 @@ The repository currently supports these databases:
 
 The repository currently supports these message brokers:
 
-- RabbitMQ 3.8
+- RabbitMQ 3.8 (`./rabbitmq/3_8.yml`)
+- RabbitMQ 3.10 (`./rabbitmq/3_10.yml`)
+- RabbitMQ 4.4 (`./rabbitmq/4.yml`)
 
 [Redisinsight](https://redis.io/insight/) is available:
 

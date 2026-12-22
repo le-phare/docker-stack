@@ -1,3 +1,17 @@
+# UPGRADE RabbitMQ 4.1 to 4.4
+
+`./rabbitmq/4.yml` now runs RabbitMQ 4.4. RabbitMQ does not upgrade a 4.1 node to 4.4 directly (see the
+[upgrade guide](https://www.rabbitmq.com/docs/upgrade)): remove the `rabbitmq_4` volume and start 4.4 from scratch.
+Its vhosts, users, queues and messages are lost; each project sets up again what it needs.
+
+From the stack directory:
+
+```shell
+docker compose rm --stop --force rabbitmq_4
+docker volume ls --quiet --filter name=rabbitmq_4 # the volume to remove with docker volume rm
+docker compose up -d rabbitmq_4
+```
+
 # UPGRADE 2.0
 
 ## Cleanup
