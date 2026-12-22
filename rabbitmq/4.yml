@@ -1,6 +1,6 @@
 services:
   rabbitmq_4:
-    image: rabbitmq:4.1-management
+    image: rabbitmq:4.4-management
     hostname: rabbitmq_4
     restart: unless-stopped
     networks:
